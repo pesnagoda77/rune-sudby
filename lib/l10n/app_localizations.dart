@@ -67,15 +67,15 @@ class AppLocalizations {
     },
     'limitDialogBody': {
       'ru':
-          'Сегодня ты уже получила свою руну.\n\nОткрой три руны: Прошлое, Настоящее и Будущее.',
+          'Сегодня ты уже получила свою руну.\n\nПремиум откроет руны прошлого и будущего — загляни дальше обычного дня.',
       'en':
-          'You have already drawn your rune today.\n\nOpen three runes: Past, Present and Future.',
+          'You have already drawn your rune today.\n\nPremium unlocks the runes of the past and future — see beyond today.',
       'de':
-          'Du hast heute schon deine Rune gezogen.\n\nÖffne drei Runen: Vergangenheit, Gegenwart und Zukunft.',
+          'Du hast heute schon deine Rune gezogen.\n\nPremium öffnet die Runen der Vergangenheit und Zukunft — blicke über den heutigen Tag hinaus.',
       'es':
-          'Ya has recibido tu runa de hoy.\n\nAbre tres runas: Pasado, Presente y Futuro.',
+          'Ya has recibido tu runa de hoy.\n\nPremium desbloquea las runas del pasado y del futuro — mira más allá de hoy.',
       'fr':
-          'Tu as déjà tiré ta rune du jour.\n\nOuvre trois runes : Passé, Présent et Avenir.',
+          'Tu as déjà tiré ta rune du jour.\n\nPremium débloque les runes du passé et du futur — vois au-delà du jour présent.',
     },
     'later': {
       'ru': 'Позже',
