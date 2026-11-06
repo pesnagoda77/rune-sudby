@@ -196,9 +196,10 @@ class _HomeScreenState extends State<HomeScreen>
               shape: RoundedRectangleBorder(
                   borderRadius: BorderRadius.circular(12)),
             ),
-            child: Text(l10n.t('openThreeRunes'),
+            child: Text(l10n.t('premium').toUpperCase(),
                 style: TextStyle(
                     fontWeight: FontWeight.bold,
+                    letterSpacing: .5,
                     color: _isDark ? _darkBg : Colors.white)),
           ),
         ],

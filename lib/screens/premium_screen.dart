@@ -201,9 +201,10 @@ class _PremiumScreenState extends State<PremiumScreen> {
       body: _loading
           ? const Center(child: CircularProgressIndicator(color: _accent))
           : SafeArea(
-              child: Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 20),
+              child: SingleChildScrollView(
+                padding: const EdgeInsets.fromLTRB(20, 0, 20, 32),
                 child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
                     const SizedBox(height: 20),
                     Icon(Icons.auto_fix_high,
