@@ -141,11 +141,11 @@ class AppLocalizations {
       'fr': 'DÉCOUVRE TON DESTIN DEMAIN',
     },
     'btnGetPastFuture': {
-      'ru': 'ПОЛУЧИТЬ РУНУ ПРОШЛОГО И БУДУЩЕГО',
-      'en': 'GET THE RUNES OF PAST AND FUTURE',
-      'de': 'RUNEN DER VERGANGENHEIT UND ZUKUNFT',
-      'es': 'OBTÉN LAS RUNAS DEL PASADO Y FUTURO',
-      'fr': 'OBTENIR LES RUNES DU PASSÉ ET DU FUTUR',
+      'ru': 'ОТКРЫТЬ ПРОШЛОЕ И БУДУЩЕЕ',
+      'en': 'OPEN PAST AND FUTURE',
+      'de': 'VERGANGENHEIT UND ZUKUNFT',
+      'es': 'ABRIR PASADO Y FUTURO',
+      'fr': 'OUVRIR PASSÉ ET FUTUR',
     },
     'btnDrawOne': {
       'ru': 'ПОЛУЧИТЬ РУНУ',

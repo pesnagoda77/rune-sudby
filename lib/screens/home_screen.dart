@@ -578,6 +578,8 @@ class _HomeScreenState extends State<HomeScreen>
 
   bool _isButtonDisabled() {
     final step = _service.drawStep;
+    // Бесплатный режим: после руны кнопка активна — она ведёт к премиуму.
+    if (!_isPremium) return _isDrawing;
     return step == 'future' || step == 'done' || _isDrawing;
   }
 
@@ -614,10 +616,12 @@ class _HomeScreenState extends State<HomeScreen>
                     color: _isDark ? _darkBg : Colors.white))
             : Text(
                 text,
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
                 style: TextStyle(
-                    fontSize: 14,
+                    fontSize: 13,
                     fontWeight: FontWeight.bold,
-                    letterSpacing: 2,
+                    letterSpacing: 0.8,
                     color: disabled
                         ? _textMid
                         : (_isDark ? _darkBg : Colors.white)),
