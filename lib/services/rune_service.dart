@@ -214,4 +214,4 @@ class RuneService {
     return !canDrawToday;
   }
 
-  /// DEBUG: Принудительно включить/выключить премиум (для теста)}
+}
