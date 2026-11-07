@@ -58,20 +58,6 @@ class AppLocalizations {
       'es': 'Prémium activado (debug)',
       'fr': 'Premium activé (debug)',
     },
-    'premiumTeaserTitle': {
-      'ru': 'Премиум: руны прошлого и будущего',
-      'en': 'Premium: runes of past and future',
-      'de': 'Premium: Runen der Vergangenheit und Zukunft',
-      'es': 'Premium: runas del pasado y del futuro',
-      'fr': 'Premium : runes du passé et du futur',
-    },
-    'premiumTeaserBody': {
-      'ru': 'Три руны вместо одной — загляни дальше сегодняшнего дня.',
-      'en': 'Three runes instead of one — see beyond today.',
-      'de': 'Drei Runen statt einer — blicke über den heutigen Tag hinaus.',
-      'es': 'Tres runas en lugar de una — mira más allá de hoy.',
-      'fr': 'Trois runes au lieu d’une — voyez au-delà du jour présent.',
-    },
     'limitDialogTitle': {
       'ru': 'Руна уже выпала',
       'en': 'Your rune is already drawn',
@@ -153,6 +139,13 @@ class AppLocalizations {
       'de': 'ERFAHRE DEIN SCHICKSAL MORGEN',
       'es': 'DESCUBRE TU DESTINO MAÑANA',
       'fr': 'DÉCOUVRE TON DESTIN DEMAIN',
+    },
+    'btnGetPastFuture': {
+      'ru': 'ПОЛУЧИТЬ РУНУ ПРОШЛОГО И БУДУЩЕГО',
+      'en': 'GET THE RUNES OF PAST AND FUTURE',
+      'de': 'RUNEN DER VERGANGENHEIT UND ZUKUNFT',
+      'es': 'OBTÉN LAS RUNAS DEL PASADO Y FUTURO',
+      'fr': 'OBTENIR LES RUNES DU PASSÉ ET DU FUTUR',
     },
     'btnDrawOne': {
       'ru': 'ПОЛУЧИТЬ РУНУ',

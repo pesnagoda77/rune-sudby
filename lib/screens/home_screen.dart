@@ -262,42 +262,6 @@ class _HomeScreenState extends State<HomeScreen>
       body: SafeArea(
         child: Column(children: [
           _buildHeader(),
-          if (!_isPremium && hasAnyRune)
-            GestureDetector(
-              onTap: _openPremium,
-              child: Container(
-                margin: const EdgeInsets.fromLTRB(16, 6, 16, 2),
-                padding: const EdgeInsets.fromLTRB(14, 12, 12, 12),
-                decoration: BoxDecoration(
-                  color: _isDark
-                      ? _accent.withOpacity(0.10)
-                      : _accent.withOpacity(0.06),
-                  borderRadius: BorderRadius.circular(14),
-                  border: Border.all(color: _accent.withOpacity(0.35)),
-                ),
-                child: Row(children: [
-                  Icon(Icons.auto_fix_high, size: 22, color: _accent),
-                  const SizedBox(width: 12),
-                  Expanded(
-                    child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Text(l10n.t('premiumTeaserTitle'),
-                              style: TextStyle(
-                                  fontSize: 13.5,
-                                  fontWeight: FontWeight.w700,
-                                  color: _accent)),
-                          const SizedBox(height: 3),
-                          Text(l10n.t('premiumTeaserBody'),
-                              style: TextStyle(
-                                  fontSize: 12, color: _textMid, height: 1.35)),
-                        ]),
-                  ),
-                  const SizedBox(width: 6),
-                  Icon(Icons.chevron_right, color: _accent, size: 22),
-                ]),
-              ),
-            ),
           Expanded(
             child: !hasAnyRune ? _buildEmptyState() : _buildRunesPager(),
           ),
@@ -593,8 +557,8 @@ class _HomeScreenState extends State<HomeScreen>
   String _getButtonText(AppLocalizations l10n) {
     final step = _service.drawStep;
     if (!_isPremium) {
-      // Бесплатный режим — всегда 1 руна
-      if (step == 'done') return l10n.t('btnTomorrow');
+      // Бесплатный режим: 1 руна в день; после неё кнопка ведёт к премиуму
+      if (step == 'done') return l10n.t('btnGetPastFuture');
       return l10n.t('btnDrawOne');
     }
     // Премиум — пошагово
@@ -625,7 +589,11 @@ class _HomeScreenState extends State<HomeScreen>
       width: double.infinity,
       height: 44,
       child: ElevatedButton(
-        onPressed: disabled ? null : _drawRune,
+        onPressed: disabled
+            ? null
+            : ((!_isPremium && _service.drawStep == 'done')
+                ? _openPremium
+                : _drawRune),
         style: ElevatedButton.styleFrom(
           backgroundColor: disabled
               ? (_isDark ? const Color(0xFF3A3A55) : const Color(0xFFE0D0D8))
