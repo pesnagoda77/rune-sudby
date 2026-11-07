@@ -202,27 +202,31 @@ class _PremiumScreenState extends State<PremiumScreen> {
           ? const Center(child: CircularProgressIndicator(color: _accent))
           : SafeArea(
               child: SingleChildScrollView(
-                padding: const EdgeInsets.fromLTRB(20, 0, 20, 32),
+                padding: const EdgeInsets.fromLTRB(20, 0, 20, 16),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
-                    const SizedBox(height: 20),
-                    Icon(Icons.auto_fix_high,
-                        size: 48, color: _accent.withOpacity(0.8)),
-                    const SizedBox(height: 16),
-                    Text(
-                      AppLocalizations.of(context).t('premiumTitle'),
-                      style: TextStyle(
-                          fontSize: 24,
-                          fontWeight: FontWeight.bold,
-                          color: _text),
-                    ),
                     const SizedBox(height: 8),
                     Text(
-                      AppLocalizations.of(context).t('premiumSubtitle'),
-                      style: TextStyle(fontSize: 14, color: _textMid),
+                      AppLocalizations.of(context).t('premiumTitle'),
+                      style: const TextStyle(
+                          fontSize: 21,
+                          fontWeight: FontWeight.w700,
+                          letterSpacing: -0.2,
+                          color: _text),
                     ),
-                    const SizedBox(height: 32),
+                    const SizedBox(height: 5),
+                    Text(
+                      AppLocalizations.of(context)
+                          .t('premiumSubtitle')
+                          .toUpperCase(),
+                      style: TextStyle(
+                          fontSize: 10.5,
+                          fontWeight: FontWeight.w600,
+                          letterSpacing: 1.6,
+                          color: _accent.withOpacity(0.75)),
+                    ),
+                    const SizedBox(height: 16),
                     _buildCard(
                       icon: Icons.diamond,
                       title: _priceText(_billing.days30Product),
@@ -231,7 +235,7 @@ class _PremiumScreenState extends State<PremiumScreen> {
                       product: _billing.days30Product,
                       highlight: false,
                     ),
-                    const SizedBox(height: 16),
+                    const SizedBox(height: 10),
                     _buildCard(
                       icon: Icons.stars,
                       title: _priceText(_billing.foreverProduct),
@@ -240,11 +244,14 @@ class _PremiumScreenState extends State<PremiumScreen> {
                       product: _billing.foreverProduct,
                       highlight: true,
                     ),
-                    const Spacer(),
+                    const SizedBox(height: 10),
                     Text(
                       AppLocalizations.of(context).t('legal'),
                       textAlign: TextAlign.center,
-                      style: TextStyle(fontSize: 11, color: _textMid),
+                      style: TextStyle(
+                          fontSize: 10,
+                          height: 1.35,
+                          color: _textMid.withOpacity(0.85)),
                     ),
                     const SizedBox(height: 8),
                     TextButton.icon(
@@ -257,7 +264,7 @@ class _PremiumScreenState extends State<PremiumScreen> {
                     const SizedBox(height: 4),
                     SizedBox(
                       width: double.infinity,
-                      height: 40,
+                      height: 38,
                       child: OutlinedButton.icon(
                         onPressed: _restoring ? null : _restore,
                         icon: _restoring
@@ -287,7 +294,7 @@ class _PremiumScreenState extends State<PremiumScreen> {
                     // Task 091: вход «Ввести код».
                     SizedBox(
                       width: double.infinity,
-                      height: 40,
+                      height: 38,
                       child: OutlinedButton.icon(
                         onPressed: _showCodeDialog,
                         icon: const Icon(Icons.key_outlined,
@@ -325,7 +332,7 @@ class _PremiumScreenState extends State<PremiumScreen> {
   }) {
     return Container(
       width: double.infinity,
-      padding: const EdgeInsets.all(18),
+      padding: const EdgeInsets.fromLTRB(16, 14, 16, 14),
       decoration: BoxDecoration(
         color: _card,
         borderRadius: BorderRadius.circular(16),
@@ -345,7 +352,7 @@ class _PremiumScreenState extends State<PremiumScreen> {
                 children: [
                   Text(title,
                       style: const TextStyle(
-                          fontSize: 20,
+                          fontSize: 19,
                           fontWeight: FontWeight.bold,
                           color: _text)),
                   Text(subtitle,
@@ -370,14 +377,14 @@ class _PremiumScreenState extends State<PremiumScreen> {
                 ),
             ],
           ),
-          const SizedBox(height: 10),
+          const SizedBox(height: 8),
           Text(desc,
               style: const TextStyle(
-                  fontSize: 13, color: _textMid, height: 1.4)),
-          const SizedBox(height: 14),
+                  fontSize: 12.5, color: _textMid, height: 1.35)),
+          const SizedBox(height: 12),
           SizedBox(
             width: double.infinity,
-            height: 44,
+            height: 40,
             child: ElevatedButton(
               onPressed: (_buying || product == null)
                   ? null
