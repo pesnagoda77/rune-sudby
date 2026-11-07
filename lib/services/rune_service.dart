@@ -55,7 +55,6 @@ class RuneService {
   }
 
   Future<bool> get isPremium async {
-    if (await _debugPremium) return true;
     return await _billing.isPremium();
   }
 
@@ -63,13 +62,7 @@ class RuneService {
   Future<bool> ensurePremiumSynced({
     Duration maxWait = const Duration(seconds: 5),
   }) async {
-    if (await _debugPremium) return true;
     return _billing.ensurePremiumSynced(maxWait: maxWait);
-  }
-
-  Future<bool> get _debugPremium async {
-    if (_prefs == null) return false;
-    return _prefs!.getBool('debug_premium') ?? false;
   }
 
   Rune _weightedDraw() {
@@ -221,19 +214,4 @@ class RuneService {
     return !canDrawToday;
   }
 
-  /// DEBUG: Принудительно включить/выключить премиум (для теста)
-  Future<void> debugSetPremium(bool value) async {
-    if (_prefs == null) await init();
-    await _prefs!.setBool('debug_premium', value);
-    // If enabling premium and already drew today, reset step to continue
-    if (value) {
-      final step = drawStep;
-      if (step == 'done') {
-        final hasPresent = _prefs!.getString(_lastRuneIdKey) != null;
-        if (hasPresent) {
-          await _prefs!.setString(_drawStepKey, 'present');
-        }
-      }
-    }
-  }
-}
+  /// DEBUG: Принудительно включить/выключить премиум (для теста)}

@@ -22,7 +22,6 @@ class _HomeScreenState extends State<HomeScreen>
   bool _isDrawing = false;
   bool _isDark = false;
   bool _isPremium = false;
-  int _tapCount = 0;
   final PageController _pageController = PageController();
 
   AppLocalizations get l10n => AppLocalizations.of(context)!;
@@ -278,21 +277,7 @@ class _HomeScreenState extends State<HomeScreen>
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
-          GestureDetector(
-            onTap: () async {
-              _tapCount++;
-              if (_tapCount >= 5) {
-                _tapCount = 0;
-                await _service.debugSetPremium(true);
-                final premium = await _service.isPremium;
-                if (mounted) {
-                  setState(() => _isPremium = premium);
-                  ScaffoldMessenger.of(context).showSnackBar(
-                    SnackBar(content: Text(l10n.t('debugPremiumOn'))));
-                }
-              }
-            },
-            child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+          Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
               Text(l10n.t('myRune'),
                   style: TextStyle(
                       color: _textMid.withOpacity(0.6),
@@ -303,7 +288,6 @@ class _HomeScreenState extends State<HomeScreen>
                   style: TextStyle(
                       color: _textMid.withOpacity(0.5), fontSize: 12)),
             ]),
-          ),
           Row(children: [
             IconButton(
               icon: Icon(_isDark ? Icons.light_mode : Icons.dark_mode,

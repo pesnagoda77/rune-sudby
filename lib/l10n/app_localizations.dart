@@ -51,13 +51,6 @@ class AppLocalizations {
       'es': 'Premium',
       'fr': 'Premium',
     },
-    'debugPremiumOn': {
-      'ru': 'Премиум активирован (debug)',
-      'en': 'Premium activated (debug)',
-      'de': 'Premium aktiviert (Debug)',
-      'es': 'Prémium activado (debug)',
-      'fr': 'Premium activé (debug)',
-    },
     'limitDialogTitle': {
       'ru': 'Руна уже выпала',
       'en': 'Your rune is already drawn',
