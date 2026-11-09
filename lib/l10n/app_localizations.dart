@@ -194,6 +194,13 @@ class AppLocalizations {
       'es': 'Aún no abierta',
       'fr': 'Pas encore ouverte',
     },
+    'premiumActiveTitle': {
+      'ru': 'Премиум активен — руны прошлого и будущего открыты',
+      'en': 'Premium is active — past and future runes are unlocked',
+      'de': 'Premium ist aktiv – Runen der Vergangenheit und Zukunft sind offen',
+      'es': 'Premium activo: las runas del pasado y del futuro están abiertas',
+      'fr': 'Premium actif — les runes du passé et du futur sont ouvertes',
+    },
     'premiumTitle': {
       'ru': 'Раскрой три руны',
       'en': 'Reveal three runes',

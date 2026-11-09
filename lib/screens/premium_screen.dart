@@ -23,6 +23,7 @@ class _PremiumScreenState extends State<PremiumScreen> {
   bool _loading = true;
   bool _buying = false;
   bool _restoring = false;
+  bool _active = false; // премиум уже активен
 
   static const _bg = Color(0xFF0D0D1A);
   static const _accent = Color(0xFFFFD700);
@@ -43,7 +44,13 @@ class _PremiumScreenState extends State<PremiumScreen> {
     _messagesSub = _billing.messages.listen(_onMessage);
     await _billing.init();
     await _codes.init();
-    if (mounted) setState(() => _loading = false);
+    final active = await _billing.isPremium();
+    if (mounted) {
+      setState(() {
+        _active = active;
+        _loading = false;
+      });
+    }
   }
 
   @override
@@ -206,6 +213,33 @@ class _PremiumScreenState extends State<PremiumScreen> {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
+                    if (_active) ...[
+                      Container(
+                        width: double.infinity,
+                        padding: const EdgeInsets.symmetric(
+                            horizontal: 14, vertical: 12),
+                        margin: const EdgeInsets.only(top: 6),
+                        decoration: BoxDecoration(
+                          color: _accent.withOpacity(0.12),
+                          borderRadius: BorderRadius.circular(12),
+                          border: Border.all(color: _accent.withOpacity(0.5)),
+                        ),
+                        child: Row(children: [
+                          Icon(Icons.verified, color: _accent, size: 20),
+                          const SizedBox(width: 10),
+                          Expanded(
+                            child: Text(
+                              l10n.t('premiumActiveTitle'),
+                              style: const TextStyle(
+                                  fontSize: 13.5,
+                                  fontWeight: FontWeight.w700,
+                                  color: _accent),
+                            ),
+                          ),
+                        ]),
+                      ),
+                      const SizedBox(height: 10),
+                    ],
                     const SizedBox(height: 8),
                     Text(
                       AppLocalizations.of(context).t('premiumTitle'),

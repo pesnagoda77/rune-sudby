@@ -212,8 +212,9 @@ class _HomeScreenState extends State<HomeScreen>
     final synced = await _service.ensurePremiumSynced();
     if (!mounted) return;
     if (synced) {
+      // Премиум активен — но экран всё равно открываем: там статус,
+      // управление подпиской, восстановление и ввод кода.
       setState(() => _isPremium = true);
-      return; // пейволл не нужен — премиум уже активен
     }
     await Navigator.push(
       context,
