@@ -1,9 +1,43 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'screens/home_screen.dart';
 import 'l10n/app_localizations.dart';
 
+/// Лицензии открытого ПО (экран «Лицензии», претензия п.7): тексты лежат
+/// в ассетах assets/licenses/ и регистрируются в LicenseRegistry при старте.
+/// Экран открывается с главного экрана (showLicensePage).
+const Map<String, String> _ossLicenseAssets = {
+  'shared_preferences': 'assets/licenses/shared_preferences-LICENSE.txt',
+  'shared_preferences_android':
+      'assets/licenses/shared_preferences_android-LICENSE.txt',
+  'in_app_purchase': 'assets/licenses/in_app_purchase-LICENSE.txt',
+  'in_app_purchase_android':
+      'assets/licenses/in_app_purchase_android-LICENSE.txt',
+  'in_app_purchase_platform_interface':
+      'assets/licenses/in_app_purchase_platform_interface-LICENSE.txt',
+  'url_launcher': 'assets/licenses/url_launcher-LICENSE.txt',
+  'url_launcher_android': 'assets/licenses/url_launcher_android-LICENSE.txt',
+  'intl': 'assets/licenses/intl-LICENSE.txt',
+};
+
+Future<void> _registerOssLicenses() async {
+  for (final entry in _ossLicenseAssets.entries) {
+    try {
+      final text = await rootBundle.loadString(entry.value);
+      LicenseRegistry.addLicense(() => Stream.value(
+          LicenseEntryWithLineBreaks(<String>[entry.key], text)));
+    } catch (_) {
+      // Нет файла лицензии — пропускаем, приложение не роняем.
+    }
+  }
+}
+
 void main() {
+  WidgetsFlutterBinding.ensureInitialized();
+  // ignore: discarded_futures
+  _registerOssLicenses();
   runApp(const RuneApp());
 }
 

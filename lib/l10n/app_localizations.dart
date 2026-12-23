@@ -262,15 +262,48 @@ class AppLocalizations {
     },
     'legal': {
       'ru':
-          'Оплату обрабатывает Google Play. Подписка продлевается автоматически; отменить её можно в настройках подписки Google Play.',
+          'Оплату обрабатывает Google Play. Подписка продлевается автоматически; отменить её можно в любой момент в настройках подписки Google Play. Возвраты — по правилам Google Play.',
       'en':
-          'Payments are processed by Google Play. The subscription renews automatically; you can cancel it in your Google Play subscription settings.',
+          'Payments are processed by Google Play. The subscription renews automatically; you can cancel it anytime in your Google Play subscription settings. Refunds follow Google Play policies.',
       'de':
-          'Zahlungen werden über Google Play abgewickelt. Das Abo verlängert sich automatisch; du kannst es in den Google-Play-Abo-Einstellungen kündigen.',
+          'Zahlungen werden über Google Play abgewickelt. Das Abo verlängert sich automatisch; du kannst es jederzeit in den Google-Play-Abo-Einstellungen kündigen. Erstattungen folgen den Richtlinien von Google Play.',
       'es':
-          'Los pagos los procesa Google Play. La suscripción se renueva automáticamente; puedes cancelarla en la configuración de suscripciones de Google Play.',
+          'Los pagos los procesa Google Play. La suscripción se renueva automáticamente; puedes cancelarla cuando quieras en la configuración de suscripciones de Google Play. Los reembolsos siguen las políticas de Google Play.',
       'fr':
-          'Les paiements sont gérés par Google Play. L’abonnement se renouvelle automatiquement ; tu peux l’annuler dans les paramètres d’abonnement Google Play.',
+          'Les paiements sont gérés par Google Play. L’abonnement se renouvelle automatiquement ; tu peux l’annuler à tout moment dans les paramètres d’abonnement Google Play. Les remboursements suivent les règles de Google Play.',
+    },
+    'disclaimer': {
+      'ru':
+          'Расклады рун — развлечение и саморефлексия, а не предсказание будущего и не совет медицинского, юридического или финансового характера.',
+      'en':
+          'Rune readings are entertainment and self-reflection — not a prediction of the future and not medical, legal or financial advice.',
+      'de':
+          'Runendeutung ist Unterhaltung und Selbstreflexion — keine Zukunftsvorhersage und kein medizinischer, rechtlicher oder finanzieller Rat.',
+      'es':
+          'Las lecturas de runas son entretenimiento y autorreflexión, no una predicción del futuro ni un consejo médico, jurídico o financiero.',
+      'fr':
+          'Les tirages de runes sont un divertissement et une réflexion personnelle — pas une prédiction de l’avenir, ni un avis médical, juridique ou financier.',
+    },
+    'termsLink': {
+      'ru': 'Условия использования',
+      'en': 'Terms of use',
+      'de': 'Nutzungsbedingungen',
+      'es': 'Condiciones de uso',
+      'fr': 'Conditions d’utilisation',
+    },
+    'licenses': {
+      'ru': 'Лицензии открытого ПО',
+      'en': 'Open-source licenses',
+      'de': 'Open-Source-Lizenzen',
+      'es': 'Licencias de código abierto',
+      'fr': 'Licences open source',
+    },
+    'couldNotOpenLink': {
+      'ru': 'Не удалось открыть страницу',
+      'en': 'Could not open the page',
+      'de': 'Seite konnte nicht geöffnet werden',
+      'es': 'No se pudo abrir la página',
+      'fr': 'Impossible d’ouvrir la page',
     },
     'manageSubscription': {
       'ru': 'Управление подпиской',
@@ -355,111 +388,6 @@ class AppLocalizations {
       'de': 'Google Play → Profil → Zahlungen und Abos → Abos',
       'es': 'Google Play → Perfil → Pagos y suscripciones → Suscripciones',
       'fr': 'Google Play → Profil → Paiements et abonnements → Abonnements',
-    },
-    'enterCode': {
-      'ru': 'Ввести код',
-      'en': 'Enter code',
-      'de': 'Code eingeben',
-      'es': 'Introducir código',
-      'fr': 'Entrer le code',
-    },
-    'codeDialogTitle': {
-      'ru': 'Активация кода',
-      'en': 'Activate code',
-      'de': 'Code aktivieren',
-      'es': 'Activar código',
-      'fr': 'Activer le code',
-    },
-    'codeHint': {
-      'ru': 'Код активации',
-      'en': 'Activation code',
-      'de': 'Aktivierungscode',
-      'es': 'Código de activación',
-      'fr': 'Code d’activation',
-    },
-    'codeActivate': {
-      'ru': 'Активировать',
-      'en': 'Activate',
-      'de': 'Aktivieren',
-      'es': 'Activar',
-      'fr': 'Activer',
-    },
-    'codeActivated': {
-      'ru': 'Premium активирован',
-      'en': 'Premium activated',
-      'de': 'Premium aktiviert',
-      'es': 'Prémium activado',
-      'fr': 'Premium activé',
-    },
-    'codeAlreadyUsed': {
-      'ru': 'Код уже активирован на этом устройстве',
-      'en': 'Code already activated on this device',
-      'de': 'Code auf diesem Gerät bereits aktiviert',
-      'es': 'Código ya activado en este dispositivo',
-      'fr': 'Code déjà activé sur cet appareil',
-    },
-    'codeMalformed': {
-      'ru': 'Код не распознан — проверьте ввод',
-      'en': 'Code not recognized — check the input',
-      'de': 'Code nicht erkannt — Eingabe prüfen',
-      'es': 'Código no reconocido — revisa la entrada',
-      'fr': 'Code non reconnu — vérifie la saisie',
-    },
-    'codeWrongApp': {
-      'ru': 'Этот код для другого приложения',
-      'en': 'This code is for another app',
-      'de': 'Dieser Code ist für eine andere App',
-      'es': 'Este código es para otra app',
-      'fr': 'Ce code est pour une autre application',
-    },
-    'codeUnknownType': {
-      'ru': 'Неизвестный тип кода',
-      'en': 'Unknown code type',
-      'de': 'Unbekannter Codetyp',
-      'es': 'Tipo de código desconocido',
-      'fr': 'Type de code inconnu',
-    },
-    'codeExpired': {
-      'ru': 'Срок действия кода истёк',
-      'en': 'Code has expired',
-      'de': 'Code abgelaufen',
-      'es': 'El código ha caducado',
-      'fr': 'Code expiré',
-    },
-    'codeBadSignature': {
-      'ru': 'Код недействителен',
-      'en': 'Code is invalid',
-      'de': 'Code ungültig',
-      'es': 'Código no válido',
-      'fr': 'Code invalide',
-    },
-    'codeLimitReached': {
-      'ru': 'Лимит активаций по этому коду исчерпан',
-      'en': 'Activation limit reached for this code',
-      'de': 'Aktivierungslimit für diesen Code erreicht',
-      'es': 'Límite de activaciones agotado',
-      'fr': 'Limite d’activations atteinte',
-    },
-    'codeDisabled': {
-      'ru': 'Код отключён',
-      'en': 'Code disabled',
-      'de': 'Code deaktiviert',
-      'es': 'Código desactivado',
-      'fr': 'Code désactivé',
-    },
-    'codeNetwork': {
-      'ru': 'Нужен интернет для активации этого кода',
-      'en': 'Internet required to activate this code',
-      'de': 'Internet erforderlich, um diesen Code zu aktivieren',
-      'es': 'Se necesita internet para activar este código',
-      'fr': 'Internet requis pour activer ce code',
-    },
-    'codeServerError': {
-      'ru': 'Не удалось активировать — попробуйте позже',
-      'en': 'Activation failed — try again later',
-      'de': 'Aktivierung fehlgeschlagen — später erneut versuchen',
-      'es': 'No se pudo activar — inténtalo de nuevo más tarde',
-      'fr': 'Échec de l’activation — réessaie plus tard',
     },
     'elementFire': {
       'ru': 'ОГОНЬ',

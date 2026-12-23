@@ -1,10 +1,8 @@
 import 'dart:async';
-import 'package:activation_codes/activation_codes.dart';
 import 'package:flutter/material.dart';
 import 'package:in_app_purchase/in_app_purchase.dart';
 import 'package:url_launcher/url_launcher.dart';
 import '../services/billing_service.dart';
-import '../services/rune_code_service.dart';
 import '../l10n/app_localizations.dart';
 
 class PremiumScreen extends StatefulWidget {
@@ -16,9 +14,8 @@ class PremiumScreen extends StatefulWidget {
 
 class _PremiumScreenState extends State<PremiumScreen> {
   final BillingService _billing = BillingService();
-  final RuneCodeService _codes = RuneCodeService();
 
-  AppLocalizations get l10n => AppLocalizations.of(context)!;
+  AppLocalizations get l10n => AppLocalizations.of(context);
   StreamSubscription<String>? _messagesSub;
   bool _loading = true;
   bool _buying = false;
@@ -43,7 +40,6 @@ class _PremiumScreenState extends State<PremiumScreen> {
   Future<void> _init() async {
     _messagesSub = _billing.messages.listen(_onMessage);
     await _billing.init();
-    await _codes.init();
     final active = await _billing.isPremium();
     if (mounted) {
       setState(() {
@@ -90,6 +86,26 @@ class _PremiumScreenState extends State<PremiumScreen> {
     _onMessage(premium ? 'msgRestored' : 'msgNothingToRestore');
   }
 
+  /// Ссылка на оферту (язык RU — русская версия, остальные — EN).
+  static const _termsUrlBase = 'https://pesnagoda77.github.io/rune-privacy/';
+
+  Future<void> _openTerms() async {
+    final lang = AppLocalizations.of(context).languageCode;
+    final url =
+        '$_termsUrlBase${lang == 'ru' ? 'terms.html' : 'terms-en.html'}';
+    try {
+      final ok = await launchUrl(
+        Uri.parse(url),
+        mode: LaunchMode.externalApplication,
+      );
+      if (!ok && mounted) {
+        _onMessage('couldNotOpenLink');
+      }
+    } catch (_) {
+      _onMessage('couldNotOpenLink');
+    }
+  }
+
   Future<void> _manageSubscription() async {
     try {
       final ok = await launchUrl(
@@ -103,88 +119,6 @@ class _PremiumScreenState extends State<PremiumScreen> {
       _onMessage('manageManualHint');
     }
   }
-
-  // ── Task 091: активация кодов ─────────────────────────────────
-
-  Map<CodeError, String> _codeMessages(AppLocalizations l10n) => {
-        CodeError.malformed: l10n.t('codeMalformed'),
-        CodeError.wrongApp: l10n.t('codeWrongApp'),
-        CodeError.unknownType: l10n.t('codeUnknownType'),
-        CodeError.expired: l10n.t('codeExpired'),
-        CodeError.badSignature: l10n.t('codeBadSignature'),
-        CodeError.limitReached: l10n.t('codeLimitReached'),
-        CodeError.disabled: l10n.t('codeDisabled'),
-        CodeError.network: l10n.t('codeNetwork'),
-        CodeError.server: l10n.t('codeServerError'),
-        CodeError.alreadyUsed: l10n.t('codeAlreadyUsed'),
-      };
-
-  Future<CodeResult> _redeemCode(String code) async {
-    final result = await _codes.redeem(code);
-    if (result.ok && !result.alreadyUsed) {
-      await _billing.applyCodeResult(result);
-      if (mounted) {
-        final l10n = AppLocalizations.of(context);
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text(l10n.t('codeActivated'))),
-        );
-      }
-    }
-    return result;
-  }
-
-  Future<void> _showCodeDialog() async {
-    final l10n = AppLocalizations.of(context);
-    await showDialog(
-      context: context,
-      builder: (ctx) => AlertDialog(
-        backgroundColor: _card,
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
-        title: Text(
-          l10n.t('codeDialogTitle'),
-          textAlign: TextAlign.center,
-          style: const TextStyle(color: _text, fontSize: 18),
-        ),
-        content: SizedBox(
-          width: double.maxFinite,
-          child: ActivationCodeField(
-            onRedeem: _redeemCode,
-            buttonText: l10n.t('codeActivate'),
-            accentColor: _accent,
-            messages: _codeMessages(l10n),
-            inputDecoration: InputDecoration(
-              hintText: l10n.t('codeHint'),
-              isDense: true,
-              filled: true,
-              fillColor: _bg,
-              hintStyle: const TextStyle(color: _textMid, fontSize: 13),
-              border: OutlineInputBorder(
-                borderRadius: BorderRadius.circular(10),
-                borderSide: BorderSide(color: _accent.withOpacity(0.3)),
-              ),
-              enabledBorder: OutlineInputBorder(
-                borderRadius: BorderRadius.circular(10),
-                borderSide: BorderSide(color: _accent.withOpacity(0.3)),
-              ),
-              focusedBorder: OutlineInputBorder(
-                borderRadius: BorderRadius.circular(10),
-                borderSide: const BorderSide(color: _accent),
-              ),
-            ),
-          ),
-        ),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.pop(ctx),
-            child: Text(l10n.t('later'),
-                style: const TextStyle(color: _accent)),
-          ),
-        ],
-      ),
-    );
-  }
-
-  // ──────────────────────────────────────────────────────────────
 
   String _priceText(ProductDetails? product) {
     if (product == null) return '—';
@@ -287,7 +221,33 @@ class _PremiumScreenState extends State<PremiumScreen> {
                           height: 1.35,
                           color: _textMid.withOpacity(0.85)),
                     ),
-                    const SizedBox(height: 8),
+                    const SizedBox(height: 4),
+                    Text(
+                      AppLocalizations.of(context).t('disclaimer'),
+                      textAlign: TextAlign.center,
+                      maxLines: 3,
+                      overflow: TextOverflow.ellipsis,
+                      style: TextStyle(
+                          fontSize: 9,
+                          height: 1.35,
+                          color: _textMid.withOpacity(0.7)),
+                    ),
+                    const SizedBox(height: 6),
+                    TextButton(
+                      onPressed: _openTerms,
+                      style: TextButton.styleFrom(
+                        padding: const EdgeInsets.symmetric(horizontal: 8),
+                        minimumSize: const Size(0, 30),
+                        tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+                      ),
+                      child: Text(
+                        l10n.t('termsLink'),
+                        style: const TextStyle(
+                            fontSize: 11,
+                            fontWeight: FontWeight.w600,
+                            color: _accent),
+                      ),
+                    ),
                     TextButton.icon(
                       onPressed: _manageSubscription,
                       icon: const Icon(Icons.settings_outlined,
@@ -311,30 +271,6 @@ class _PremiumScreenState extends State<PremiumScreen> {
                                 size: 16, color: _accent),
                         label: Text(
                           _restoring ? l10n.t('restoring') : l10n.t('restore'),
-                          style: const TextStyle(
-                              fontSize: 12,
-                              fontWeight: FontWeight.w600,
-                              color: _accent),
-                        ),
-                        style: OutlinedButton.styleFrom(
-                          side: BorderSide(
-                              color: _accent.withOpacity(0.4), width: 1),
-                          shape: RoundedRectangleBorder(
-                              borderRadius: BorderRadius.circular(12)),
-                        ),
-                      ),
-                    ),
-                    const SizedBox(height: 8),
-                    // Task 091: вход «Ввести код».
-                    SizedBox(
-                      width: double.infinity,
-                      height: 38,
-                      child: OutlinedButton.icon(
-                        onPressed: _showCodeDialog,
-                        icon: const Icon(Icons.key_outlined,
-                            size: 16, color: _accent),
-                        label: Text(
-                          l10n.t('enterCode'),
                           style: const TextStyle(
                               fontSize: 12,
                               fontWeight: FontWeight.w600,

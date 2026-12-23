@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import '../data/runes.dart';
 import '../models/rune.dart';
 import '../l10n/app_localizations.dart';
 import '../l10n/rune_texts.dart';
@@ -24,7 +23,7 @@ class _HomeScreenState extends State<HomeScreen>
   bool _isPremium = false;
   final PageController _pageController = PageController();
 
-  AppLocalizations get l10n => AppLocalizations.of(context)!;
+  AppLocalizations get l10n => AppLocalizations.of(context);
 
   late AnimationController _animController;
   late Animation<double> _fadeIn;
@@ -213,14 +212,14 @@ class _HomeScreenState extends State<HomeScreen>
     if (!mounted) return;
     if (synced) {
       // Премиум активен — но экран всё равно открываем: там статус,
-      // управление подпиской, восстановление и ввод кода.
+      // управление подпиской и восстановление покупок.
       setState(() => _isPremium = true);
     }
     await Navigator.push(
       context,
       MaterialPageRoute(builder: (_) => const PremiumScreen()),
     );
-    // Возврат с экрана Premium: перечитываем статус (покупка или код 091).
+    // Возврат с экрана Premium: перечитываем статус покупки.
     final premium = await _service.isPremium;
     if (mounted) setState(() => _isPremium = premium);
   }
@@ -254,7 +253,6 @@ class _HomeScreenState extends State<HomeScreen>
 
   @override
   Widget build(BuildContext context) {
-    final l10n = AppLocalizations.of(context);
     final hasAnyRune = _presentRune != null || _pastRune != null || _futureRune != null;
 
     return Scaffold(
@@ -266,6 +264,7 @@ class _HomeScreenState extends State<HomeScreen>
             child: !hasAnyRune ? _buildEmptyState() : _buildRunesPager(),
           ),
           _buildBottomBar(),
+          _buildFooterInfo(),
           const SizedBox(height: 6),
         ]),
       ),
@@ -536,6 +535,43 @@ class _HomeScreenState extends State<HomeScreen>
     return Container(
       padding: const EdgeInsets.fromLTRB(16, 4, 16, 8),
       child: _buildDrawButton(),
+    );
+  }
+
+  /// Подвал: дисклеймер (претензия п.6) + вход на экран лицензий (п.7).
+  Widget _buildFooterInfo() {
+    return Padding(
+      padding: const EdgeInsets.symmetric(horizontal: 20),
+      child: Column(children: [
+        Text(
+          l10n.t('disclaimer'),
+          textAlign: TextAlign.center,
+          maxLines: 2,
+          overflow: TextOverflow.ellipsis,
+          style: TextStyle(
+              fontSize: 8.5, height: 1.35, color: _textMid.withOpacity(0.6)),
+        ),
+        const SizedBox(height: 3),
+        GestureDetector(
+          onTap: _showLicenses,
+          child: Text(
+            l10n.t('licenses'),
+            style: TextStyle(
+                fontSize: 9,
+                color: _accent.withOpacity(0.75),
+                decoration: TextDecoration.underline,
+                decorationColor: _accent.withOpacity(0.4)),
+          ),
+        ),
+      ]),
+    );
+  }
+
+  void _showLicenses() {
+    showLicensePage(
+      context: context,
+      applicationName: 'Руна Судьбы',
+      applicationLegalese: '© 2026 ALBATECH GROUP, MCHJ',
     );
   }
 
