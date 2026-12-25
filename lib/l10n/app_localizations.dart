@@ -291,6 +291,13 @@ class AppLocalizations {
       'es': 'Condiciones de uso',
       'fr': 'Conditions d’utilisation',
     },
+    'privacyLink': {
+      'ru': 'Политика конфиденциальности',
+      'en': 'Privacy policy',
+      'de': 'Datenschutzerklärung',
+      'es': 'Política de privacidad',
+      'fr': 'Politique de confidentialité',
+    },
     'licenses': {
       'ru': 'Лицензии открытого ПО',
       'en': 'Open-source licenses',

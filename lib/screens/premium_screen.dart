@@ -106,6 +106,23 @@ class _PremiumScreenState extends State<PremiumScreen> {
     }
   }
 
+  /// Ссылка на политику конфиденциальности (RU — index.html, EN — en.html).
+  Future<void> _openPrivacy() async {
+    final lang = AppLocalizations.of(context).languageCode;
+    final url = '$_termsUrlBase${lang == 'ru' ? 'index.html' : 'en.html'}';
+    try {
+      final ok = await launchUrl(
+        Uri.parse(url),
+        mode: LaunchMode.externalApplication,
+      );
+      if (!ok && mounted) {
+        _onMessage('couldNotOpenLink');
+      }
+    } catch (_) {
+      _onMessage('couldNotOpenLink');
+    }
+  }
+
   Future<void> _manageSubscription() async {
     try {
       final ok = await launchUrl(
@@ -233,20 +250,40 @@ class _PremiumScreenState extends State<PremiumScreen> {
                           color: _textMid.withOpacity(0.7)),
                     ),
                     const SizedBox(height: 6),
-                    TextButton(
-                      onPressed: _openTerms,
-                      style: TextButton.styleFrom(
-                        padding: const EdgeInsets.symmetric(horizontal: 8),
-                        minimumSize: const Size(0, 30),
-                        tapTargetSize: MaterialTapTargetSize.shrinkWrap,
-                      ),
-                      child: Text(
-                        l10n.t('termsLink'),
-                        style: const TextStyle(
-                            fontSize: 11,
-                            fontWeight: FontWeight.w600,
-                            color: _accent),
-                      ),
+                    Row(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        TextButton(
+                          onPressed: _openTerms,
+                          style: TextButton.styleFrom(
+                            padding: const EdgeInsets.symmetric(horizontal: 6),
+                            minimumSize: const Size(0, 30),
+                            tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+                          ),
+                          child: Text(
+                            l10n.t('termsLink'),
+                            style: const TextStyle(
+                                fontSize: 11,
+                                fontWeight: FontWeight.w600,
+                                color: _accent),
+                          ),
+                        ),
+                        TextButton(
+                          onPressed: _openPrivacy,
+                          style: TextButton.styleFrom(
+                            padding: const EdgeInsets.symmetric(horizontal: 6),
+                            minimumSize: const Size(0, 30),
+                            tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+                          ),
+                          child: Text(
+                            l10n.t('privacyLink'),
+                            style: const TextStyle(
+                                fontSize: 11,
+                                fontWeight: FontWeight.w600,
+                                color: _accent),
+                          ),
+                        ),
+                      ],
                     ),
                     TextButton.icon(
                       onPressed: _manageSubscription,
